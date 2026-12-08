@@ -1,0 +1,14 @@
+{
+  "id": "1.20.3",
+  "name": "1.20.3",
+  "release_target": null,
+  "type": "release",
+  "stable": true,
+  "data_version": 3698,
+  "protocol_version": 765,
+  "data_pack_version": 26,
+  "resource_pack_version": 22,
+  "build_time": "2023-12-04T12:04:50+00:00",
+  "release_time": "2023-12-04T12:10:32+00:00",
+  "sha1": "8e62c81cea68ffd1705f0dc81a52b816b511a651"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "1.20",
+  "name": "1.20",
+  "release_target": null,
+  "type": "release",
+  "stable": true,
+  "data_version": 3463,
+  "protocol_version": 763,
+  "data_pack_version": 15,
+  "resource_pack_version": 15,
+  "build_time": "2023-06-02T08:33:51+00:00",
+  "release_time": "2023-06-02T08:36:17+00:00",
+  "sha1": "551f6170ebfacf374b13e26f66138dbeef9e9ad4"
+}

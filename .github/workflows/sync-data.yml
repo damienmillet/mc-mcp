@@ -41,6 +41,7 @@ jobs:
           git checkout -B "$BRANCH"
           git add data/
           git commit -m "chore(data): sync automatique des versions Minecraft"
+          git fetch origin "$BRANCH" 2>/dev/null || true
           git push --force-with-lease origin "$BRANCH"
           if [ "$(gh pr list --head "$BRANCH" --json number --jq 'length')" = "0" ]; then
             if ! gh pr create \

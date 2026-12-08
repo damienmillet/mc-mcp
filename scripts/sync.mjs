@@ -145,7 +145,18 @@ async function updateManifestCache(manifest) {
     knownReleases: releases,
     knownSnapshots: snapshots,
   };
-  writeFileSync(join(DATA_DIR, "manifest-cache.json"), JSON.stringify(cache, null, 2));
+  const cachePath = join(DATA_DIR, "manifest-cache.json");
+  let previous = null;
+  try {
+    previous = JSON.parse(readFileSync(cachePath, "utf8"));
+  } catch { /* cache absent ou illisible : on le réécrit */ }
+  const { fetchedAt: _prevFetchedAt, ...prevContent } = previous || {};
+  const { fetchedAt: _newFetchedAt, ...newContent } = cache;
+  if (previous && JSON.stringify(prevContent) === JSON.stringify(newContent)) {
+    log("manifest-cache.json inchangé hors fetchedAt : fichier non réécrit");
+    return cache;
+  }
+  writeFileSync(cachePath, JSON.stringify(cache, null, 2));
   log(`manifest-cache.json mis à jour (latest=${cache.latestRelease})`);
   return cache;
 }

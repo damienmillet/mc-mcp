@@ -53,7 +53,7 @@ function packTemplate(versionId, versionJson) {
   if (row?.data !== undefined) {
     return {
       pack_mcmeta: { pack: { pack_format: row.data, description: `Pack Minecraft ${versionId}` } },
-      note: "Valeur issue de la table curatée knowledge/pack-formats.json.",
+      note: "Valeur issue de la table auto-générée knowledge/pack-formats.json (scripts/sync.mjs).",
     };
   }
   return null;

@@ -33,13 +33,13 @@ jobs:
         run: |
           git config user.name "damienmillet"
           git config user.email "contact@damien-millet.dev"
-          if git diff --quiet -- data/; then
+          if git diff --quiet -- data/ knowledge/; then
             echo "Aucune donnée nouvelle, rien à committer."
             exit 0
           fi
           BRANCH="chore/sync-data-auto"
           git checkout -B "$BRANCH"
-          git add data/
+          git add data/ knowledge/
           git commit -m "chore(data): sync automatique des versions Minecraft"
           git fetch origin "$BRANCH" 2>/dev/null || true
           git push --force-with-lease origin "$BRANCH"

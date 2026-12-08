@@ -65,7 +65,7 @@ node scripts/sync.mjs --prune           # supprime les versions non demandées
 node scripts/sync.mjs --search=1.21     # recherche les versions du manifest correspondant au motif (lecture seule)
 ```
 
-Deux sources 100 % officielles : le **data generator du jar serveur Mojang** (préféré si `java` est disponible) ou le miroir versionné **[misode/mcmeta](https://github.com/misode/mcmeta)** (rapports générés par Mojang, tag `<version>-summary`). La CI (`.github/workflows/sync-data.yml`, cron quotidien) sync automatiquement et ouvre une pull request depuis la branche `chore/sync-data-auto` (le push direct sur `main` est bloqué par le ruleset `protect-main`) ; Vercel redéploie après le merge sur `main`. Le script ne modifie jamais `knowledge/`.
+Deux sources 100 % officielles : le **data generator du jar serveur Mojang** (préféré si `java` est disponible) ou le miroir versionné **[misode/mcmeta](https://github.com/misode/mcmeta)** (rapports générés par Mojang, tag `<version>-summary`). La CI (`.github/workflows/sync-data.yml`, cron quotidien) sync automatiquement et ouvre une pull request depuis la branche `chore/sync-data-auto` (le push direct sur `main` est bloqué par le ruleset `protect-main`) ; Vercel redéploie après le merge sur `main`. Le script régénère automatiquement les tables de `knowledge/` dérivées du jeu (`gamerules.json` depuis le registre `game_rule` de la dernière version bundlée, `pack-formats.json` depuis le `pack.mcmeta` du jar ou `version.json`) ; seules les fiches rédactionnelles (`concepts.json`, `datapacks.json`, `resourcepacks.json`) restent curatées à la main.
 
 ## Déploiement sur Vercel
 
@@ -76,7 +76,7 @@ Deux sources 100 % officielles : le **data generator du jar serveur Mojang** (pr
 
 ## Ajouter une notion à la base de connaissances
 
-Éditer `knowledge/datapacks.json`, `knowledge/resourcepacks.json` ou `knowledge/concepts.json` (schéma : `id`, `title`, `category`, `since`, `until`, `summary`, `keywords`, `details` en markdown, `related`, `refs`). Contenu en français, termes techniques en anglais. Ces fichiers sont curatés à la main (ou par la CI) : jamais modifiés automatiquement par le sync.
+Éditer `knowledge/datapacks.json`, `knowledge/resourcepacks.json` ou `knowledge/concepts.json` (schéma : `id`, `title`, `category`, `since`, `until`, `summary`, `keywords`, `details` en markdown, `related`, `refs`). Contenu en français, termes techniques en anglais. Ces fiches rédactionnelles sont curatées à la main et jamais modifiées automatiquement par le sync (qui ne régénère que `gamerules.json` et `pack-formats.json`).
 
 ## Hors périmètre
 

@@ -1,49 +1,419 @@
 {
-  "note": "Fallback curate pour les versions < 1.21.11 (le registre minecraft:gamerule du rapport registries.json n'existe qu'a partir de la 1.21.11). oldName = camelCase historique, name = snake_case depuis la 1.21.11.",
+  "note": "Fallback pour les versions < 1.21.11 (le registre game_rule du rapport registries.json n'existe qu'à partir de la 1.21.11). Noms auto-générés depuis la version 26.3 ; oldName = camelCase historique, name = snake_case depuis la 1.21.11. Ne pas modifier à la main.",
+  "generatedBy": "scripts/sync.mjs",
   "gamerules": [
-    { "name": "advance_time", "oldName": "doDaylightCycle", "category": "world", "default": true, "description": "Fait avancer le cycle jour/nuit." },
-    { "name": "advance_weather", "oldName": "doWeatherCycle", "category": "world", "default": true, "description": "Fait evoluer la meteo." },
-    { "name": "announce_advancements", "oldName": "announceAdvancements", "category": "chat", "default": true, "description": "Annonce les advancements dans le chat." },
-    { "name": "command_block_output", "oldName": "commandBlockOutput", "category": "admin", "default": true, "description": "Journalise la sortie des blocs de commande." },
-    { "name": "command_modification_block_limit", "oldName": "commandModificationBlockLimit", "category": "admin", "default": 32768, "description": "Limite de blocs modifies par /fill, /clone, etc." },
-    { "name": "disable_elytra_movement_check", "oldName": "disableElytraMovementCheck", "category": "player", "default": false, "description": "Desactive la verification de triche en elytre." },
-    { "name": "disable_raids", "oldName": "disableRaids", "category": "spawning", "default": false, "description": "Empeche les raids (valeur inversee en raids depuis 1.21.11)." },
-    { "name": "do_entity_drops", "oldName": "doEntityDrops", "category": "loot", "default": true, "description": "Les entites laissent leur butin a la mort." },
-    { "name": "do_fire_spread", "oldName": "doFireTick", "category": "world", "default": true, "description": "Le feu se propage (renomme fire_spread_radius_around_player en 26.x)." },
-    { "name": "do_immediate_respawn", "oldName": "doImmediateRespawn", "category": "player", "default": false, "description": "Respawn immediat sans ecran de mort." },
-    { "name": "do_insomnia", "oldName": "doInsomnia", "category": "spawning", "default": true, "description": "Les phantoms apparaissent." },
-    { "name": "do_limited_crafting", "oldName": "doLimitedCrafting", "category": "player", "default": false, "description": "Restreint le crafting aux recettes debloquees." },
-    { "name": "do_mob_griefing", "oldName": "mobGriefing", "category": "spawning", "default": true, "description": "Les mobs modifient le monde (creeper, enderman...)." },
-    { "name": "do_mob_spawning", "oldName": "doMobSpawning", "category": "spawning", "default": true, "description": "Autorise le spawn naturel des mobs." },
-    { "name": "do_patrol_spawning", "oldName": "doPatrolSpawning", "category": "spawning", "default": true, "description": "Les patrouilles de pillards apparaissent." },
-    { "name": "do_tile_drops", "oldName": "doTileDrops", "category": "loot", "default": true, "description": "Les blocs laissent leur butin a la destruction." },
-    { "name": "do_trader_spawning", "oldName": "doTraderSpawning", "category": "spawning", "default": true, "description": "Les marchands ambulants apparaissent." },
-    { "name": "do_vines_spread", "oldName": "doVinesSpread", "category": "world", "default": true, "description": "La vegetation (lianes) se propage." },
-    { "name": "do_warden_spawning", "oldName": "doWardenSpawning", "category": "spawning", "default": true, "description": "Le Warden peut apparaitre." },
-    { "name": "drowning_damage", "oldName": "drowningDamage", "category": "player", "default": true, "description": "Les degats de noyade sont actifs." },
-    { "name": "ender_pearl_vanishing", "oldName": "enderPearlVanishing", "category": "player", "default": true, "description": "Les perles de l'Ender disparaissent apres usage." },
-    { "name": "fall_damage", "oldName": "fallDamage", "category": "player", "default": true, "description": "Les degats de chute sont actifs." },
-    { "name": "fire_damage", "oldName": "fireDamage", "category": "player", "default": true, "description": "Les degats de feu sont actifs." },
-    { "name": "forgive_dead_players", "oldName": "forgiveDeadPlayers", "category": "player", "default": true, "description": "Les morts ne perdent pas leur score en equipe." },
-    { "name": "freeze_damage", "oldName": "freezeDamage", "category": "player", "default": true, "description": "Les degats de gel (poudreuse) sont actifs." },
-    { "name": "global_sound_events", "oldName": "globalSoundEvents", "category": "chat", "default": true, "description": "Les evenements sonores sont entendus par tous." },
-    { "name": "keep_inventory", "oldName": "keepInventory", "category": "player", "default": false, "description": "L'inventaire est conserve a la mort." },
-    { "name": "lava_source_conversion", "oldName": "lavaSourceConversion", "category": "world", "default": true, "description": "La lave se convertit en obsidienne au contact de l'eau." },
-    { "name": "log_admin_commands", "oldName": "logAdminCommands", "category": "admin", "default": true, "description": "Journalise les commandes admin." },
-    { "name": "max_command_forks", "oldName": "maxCommandForkCount", "category": "admin", "default": 65536, "description": "Nombre max de fonctions executees en parallele par /execute." },
-    { "name": "max_entity_cramming", "oldName": "maxEntityCramming", "category": "spawning", "default": 24, "description": "Entites max par bloc avant degats d'entassement." },
-    { "name": "mob_explosion_drop_decay", "oldName": "mobExplosionDropDecay", "category": "loot", "default": true, "description": "Les blocs laisses par explosion de mobs disparaissent." },
-    { "name": "natural_health_regeneration", "oldName": "naturalRegeneration", "category": "player", "default": true, "description": "La vie se regenere naturellement." },
-    { "name": "players_nether_portal_creative_delay", "oldName": "playersNetherPortalCreativeDelay", "category": "player", "default": 0, "description": "Delai (ticks) avant teleportation nether en creatif." },
-    { "name": "players_nether_portal_default_delay", "oldName": "playersNetherPortalDefaultDelay", "category": "player", "default": 80, "description": "Delai (ticks) avant teleportation nether en survie." },
-    { "name": "players_sleeping_percentage", "oldName": "playersSleepingPercentage", "category": "player", "default": 100, "description": "Pourcentage de joueurs devant dormir pour passer la nuit." },
-    { "name": "random_tick_speed", "oldName": "randomTickSpeed", "category": "world", "default": 3, "description": "Vitesse des ticks aleatoires par chunk." },
-    { "name": "reduced_debug_info", "oldName": "reducedDebugInfo", "category": "admin", "default": false, "description": "Masque les infos de debug (F3) pour les non-ops." },
-    { "name": "send_command_feedback", "oldName": "sendCommandFeedback", "category": "admin", "default": true, "description": "Les commandes renvoient leur resultat dans le chat." },
-    { "name": "show_death_messages", "oldName": "showDeathMessages", "category": "chat", "default": true, "description": "Les messages de mort sont affiches." },
-    { "name": "spectators_generate_chunks", "oldName": "spectatorsGenerateChunks", "category": "player", "default": true, "description": "Les spectateurs generent les chunks." },
-    { "name": "tnt_explosion_drop_decay", "oldName": "tntExplosionDropDecay", "category": "loot", "default": false, "description": "Les blocs laisses par la TNT disparaissent." },
-    { "name": "universal_anger", "oldName": "universalAnger", "category": "spawning", "default": false, "description": "Les zombifies s'en prennent a tous les joueurs." },
-    { "name": "water_source_conversion", "oldName": "waterSourceConversion", "category": "world", "default": true, "description": "L'eau se convertit en source infinie." }
+    {
+      "name": "advance_time",
+      "oldName": "doDaylightCycle",
+      "category": "world",
+      "default": true,
+      "description": "Fait avancer le cycle jour/nuit."
+    },
+    {
+      "name": "advance_weather",
+      "oldName": "doWeatherCycle",
+      "category": "world",
+      "default": true,
+      "description": "Fait evoluer la meteo."
+    },
+    {
+      "name": "allow_entering_nether_using_portals",
+      "oldName": null,
+      "category": "misc",
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "block_drops",
+      "oldName": null,
+      "category": "misc",
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "block_explosion_drop_decay",
+      "oldName": null,
+      "category": "misc",
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "command_block_output",
+      "oldName": "commandBlockOutput",
+      "category": "admin",
+      "default": true,
+      "description": "Journalise la sortie des blocs de commande."
+    },
+    {
+      "name": "command_blocks_work",
+      "oldName": null,
+      "category": "misc",
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "drowning_damage",
+      "oldName": "drowningDamage",
+      "category": "player",
+      "default": true,
+      "description": "Les degats de noyade sont actifs."
+    },
+    {
+      "name": "elytra_movement_check",
+      "oldName": null,
+      "category": "misc",
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "ender_pearls_vanish_on_death",
+      "oldName": null,
+      "category": "misc",
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "entity_drops",
+      "oldName": null,
+      "category": "misc",
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "fall_damage",
+      "oldName": "fallDamage",
+      "category": "player",
+      "default": true,
+      "description": "Les degats de chute sont actifs."
+    },
+    {
+      "name": "fire_damage",
+      "oldName": "fireDamage",
+      "category": "player",
+      "default": true,
+      "description": "Les degats de feu sont actifs."
+    },
+    {
+      "name": "fire_spread_radius_around_player",
+      "oldName": null,
+      "category": "misc",
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "forgive_dead_players",
+      "oldName": "forgiveDeadPlayers",
+      "category": "player",
+      "default": true,
+      "description": "Les morts ne perdent pas leur score en equipe."
+    },
+    {
+      "name": "freeze_damage",
+      "oldName": "freezeDamage",
+      "category": "player",
+      "default": true,
+      "description": "Les degats de gel (poudreuse) sont actifs."
+    },
+    {
+      "name": "global_sound_events",
+      "oldName": "globalSoundEvents",
+      "category": "chat",
+      "default": true,
+      "description": "Les evenements sonores sont entendus par tous."
+    },
+    {
+      "name": "immediate_respawn",
+      "oldName": null,
+      "category": "misc",
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "keep_inventory",
+      "oldName": "keepInventory",
+      "category": "player",
+      "default": false,
+      "description": "L'inventaire est conserve a la mort."
+    },
+    {
+      "name": "lava_source_conversion",
+      "oldName": "lavaSourceConversion",
+      "category": "world",
+      "default": true,
+      "description": "La lave se convertit en obsidienne au contact de l'eau."
+    },
+    {
+      "name": "limited_crafting",
+      "oldName": null,
+      "category": "misc",
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "locator_bar",
+      "oldName": null,
+      "category": "misc",
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "log_admin_commands",
+      "oldName": "logAdminCommands",
+      "category": "admin",
+      "default": true,
+      "description": "Journalise les commandes admin."
+    },
+    {
+      "name": "max_block_modifications",
+      "oldName": null,
+      "category": "misc",
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "max_command_forks",
+      "oldName": "maxCommandForkCount",
+      "category": "admin",
+      "default": 65536,
+      "description": "Nombre max de fonctions executees en parallele par /execute."
+    },
+    {
+      "name": "max_command_sequence_length",
+      "oldName": null,
+      "category": "misc",
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "max_entity_cramming",
+      "oldName": "maxEntityCramming",
+      "category": "spawning",
+      "default": 24,
+      "description": "Entites max par bloc avant degats d'entassement."
+    },
+    {
+      "name": "max_minecart_speed",
+      "oldName": null,
+      "category": "misc",
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "max_snow_accumulation_height",
+      "oldName": null,
+      "category": "misc",
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "mob_drops",
+      "oldName": null,
+      "category": "misc",
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "mob_explosion_drop_decay",
+      "oldName": "mobExplosionDropDecay",
+      "category": "loot",
+      "default": true,
+      "description": "Les blocs laisses par explosion de mobs disparaissent."
+    },
+    {
+      "name": "mob_griefing",
+      "oldName": null,
+      "category": "misc",
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "natural_health_regeneration",
+      "oldName": "naturalRegeneration",
+      "category": "player",
+      "default": true,
+      "description": "La vie se regenere naturellement."
+    },
+    {
+      "name": "player_movement_check",
+      "oldName": null,
+      "category": "misc",
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "players_nether_portal_creative_delay",
+      "oldName": "playersNetherPortalCreativeDelay",
+      "category": "player",
+      "default": 0,
+      "description": "Delai (ticks) avant teleportation nether en creatif."
+    },
+    {
+      "name": "players_nether_portal_default_delay",
+      "oldName": "playersNetherPortalDefaultDelay",
+      "category": "player",
+      "default": 80,
+      "description": "Delai (ticks) avant teleportation nether en survie."
+    },
+    {
+      "name": "players_sleeping_percentage",
+      "oldName": "playersSleepingPercentage",
+      "category": "player",
+      "default": 100,
+      "description": "Pourcentage de joueurs devant dormir pour passer la nuit."
+    },
+    {
+      "name": "projectiles_can_break_blocks",
+      "oldName": null,
+      "category": "misc",
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "pvp",
+      "oldName": null,
+      "category": "misc",
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "raids",
+      "oldName": null,
+      "category": "misc",
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "random_tick_speed",
+      "oldName": "randomTickSpeed",
+      "category": "world",
+      "default": 3,
+      "description": "Vitesse des ticks aleatoires par chunk."
+    },
+    {
+      "name": "reduced_debug_info",
+      "oldName": "reducedDebugInfo",
+      "category": "admin",
+      "default": false,
+      "description": "Masque les infos de debug (F3) pour les non-ops."
+    },
+    {
+      "name": "respawn_radius",
+      "oldName": null,
+      "category": "misc",
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "send_command_feedback",
+      "oldName": "sendCommandFeedback",
+      "category": "admin",
+      "default": true,
+      "description": "Les commandes renvoient leur resultat dans le chat."
+    },
+    {
+      "name": "show_advancement_messages",
+      "oldName": null,
+      "category": "misc",
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "show_death_messages",
+      "oldName": "showDeathMessages",
+      "category": "chat",
+      "default": true,
+      "description": "Les messages de mort sont affiches."
+    },
+    {
+      "name": "spawn_mobs",
+      "oldName": null,
+      "category": "misc",
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "spawn_monsters",
+      "oldName": null,
+      "category": "misc",
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "spawn_patrols",
+      "oldName": null,
+      "category": "misc",
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "spawn_phantoms",
+      "oldName": null,
+      "category": "misc",
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "spawn_wandering_traders",
+      "oldName": null,
+      "category": "misc",
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "spawn_wardens",
+      "oldName": null,
+      "category": "misc",
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "spawner_blocks_work",
+      "oldName": null,
+      "category": "misc",
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "spectators_generate_chunks",
+      "oldName": "spectatorsGenerateChunks",
+      "category": "player",
+      "default": true,
+      "description": "Les spectateurs generent les chunks."
+    },
+    {
+      "name": "spread_vines",
+      "oldName": null,
+      "category": "misc",
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "tnt_explodes",
+      "oldName": null,
+      "category": "misc",
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "tnt_explosion_drop_decay",
+      "oldName": "tntExplosionDropDecay",
+      "category": "loot",
+      "default": false,
+      "description": "Les blocs laisses par la TNT disparaissent."
+    },
+    {
+      "name": "universal_anger",
+      "oldName": "universalAnger",
+      "category": "spawning",
+      "default": false,
+      "description": "Les zombifies s'en prennent a tous les joueurs."
+    },
+    {
+      "name": "water_source_conversion",
+      "oldName": "waterSourceConversion",
+      "category": "world",
+      "default": true,
+      "description": "L'eau se convertit en source infinie."
+    }
   ]
 }

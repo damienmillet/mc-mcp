@@ -1,23 +1,107 @@
 {
-  "note": "Table curatee des formats de pack. pack_format jusqu'a la 1.21.8 inclus ; min_format/max_format depuis la snapshot 25w31a (cycle 1.21.9).",
+  "note": "Table auto-générée par scripts/sync.mjs à partir des rapports officiels (pack.mcmeta du jar, ou version.json). pack_format jusqu'à la 1.21.8 inclus ; min_format/max_format depuis la snapshot 25w31a (cycle 1.21.9). Ne pas modifier à la main.",
+  "generatedBy": "scripts/sync.mjs",
   "packFormats": [
-    { "version": "1.20.1", "data": 15, "resource": 15 },
-    { "version": "1.20.2", "data": 18, "resource": 18 },
-    { "version": "1.20.3", "data": 22, "resource": 22 },
-    { "version": "1.20.4", "data": 26, "resource": 22 },
-    { "version": "1.20.5", "data": 41, "resource": 32 },
-    { "version": "1.20.6", "data": 41, "resource": 32 },
-    { "version": "1.21", "data": 48, "resource": 34 },
-    { "version": "1.21.1", "data": 48, "resource": 34 },
-    { "version": "1.21.2", "data": 57, "resource": 42 },
-    { "version": "1.21.3", "data": 57, "resource": 42 },
-    { "version": "1.21.4", "data": 61, "resource": 46 },
-    { "version": "1.21.5", "data": 71, "resource": 55 },
-    { "version": "1.21.6", "data": 80, "resource": 63 },
-    { "version": "1.21.7", "data": 81, "resource": 64 },
-    { "version": "1.21.8", "data": 81, "resource": 64 },
-    { "version": "26.1", "dataMin": 82, "dataMax": 100, "resourceMin": 65, "resourceMax": 80 },
-    { "version": "26.2", "dataMin": 101, "dataMax": 110, "resourceMin": 81, "resourceMax": 90 },
-    { "version": "26.3", "dataMin": 121, "dataMax": 121, "resourceMin": 97, "resourceMax": 97 }
+    {
+      "version": "1.20",
+      "data": 15,
+      "resource": 15
+    },
+    {
+      "version": "1.20.1",
+      "data": 15,
+      "resource": 15
+    },
+    {
+      "version": "1.20.2",
+      "data": 18,
+      "resource": 18
+    },
+    {
+      "version": "1.20.3",
+      "data": 26,
+      "resource": 22
+    },
+    {
+      "version": "1.20.4",
+      "data": 26,
+      "resource": 22
+    },
+    {
+      "version": "1.20.5",
+      "data": 41,
+      "resource": 32
+    },
+    {
+      "version": "1.20.6",
+      "data": 41,
+      "resource": 32
+    },
+    {
+      "version": "1.21",
+      "data": 48,
+      "resource": 34
+    },
+    {
+      "version": "1.21.1",
+      "data": 48,
+      "resource": 34
+    },
+    {
+      "version": "1.21.2",
+      "data": 57,
+      "resource": 42
+    },
+    {
+      "version": "1.21.3",
+      "data": 57,
+      "resource": 42
+    },
+    {
+      "version": "1.21.4",
+      "data": 61,
+      "resource": 46
+    },
+    {
+      "version": "1.21.5",
+      "data": 71,
+      "resource": 55
+    },
+    {
+      "version": "1.21.6",
+      "data": 80,
+      "resource": 63
+    },
+    {
+      "version": "1.21.7",
+      "data": 81,
+      "resource": 64
+    },
+    {
+      "version": "1.21.8",
+      "data": 81,
+      "resource": 64
+    },
+    {
+      "version": "26.1",
+      "dataMin": 82,
+      "dataMax": 100,
+      "resourceMin": 65,
+      "resourceMax": 80
+    },
+    {
+      "version": "26.2",
+      "dataMin": 101,
+      "dataMax": 110,
+      "resourceMin": 81,
+      "resourceMax": 90
+    },
+    {
+      "version": "26.3",
+      "dataMin": 121,
+      "dataMax": 121,
+      "resourceMin": 97,
+      "resourceMax": 97
+    }
   ]
 }

@@ -319,7 +319,7 @@ Exigences pour `scripts/sync.mjs` :
 
 - CLI : `node scripts/sync.mjs` (dernière release), `node scripts/sync.mjs <version> [<version>...]`, `--snapshot` (dernier snapshot), `--source=jar|mcmeta` (auto par défaut : jar si `java` disponible, sinon mcmeta), `--prune`, `--check` (liste les versions manquantes sans rien écrire).
 - Écrit `data/versions/<id>/` (commands, registries, version, meta) puis **régénère `data/index.js`** (imports statiques) et `data/manifest-cache.json` (liste condensée des versions connues : permet à `data_status` de dire si le jeu a une release plus récente que le cache, même si le serveur ne peut pas télécharger lui-même).
-- Ne modifie jamais les fichiers `knowledge/` automatiquement (seule la CI ou le mainteneur le fait).
+- Régénère automatiquement les tables dérivées du jeu dans `knowledge/` : `gamerules.json` (liste des noms depuis le registre `game_rule` de la dernière version bundlée, métadonnées curatées fusionnées) et `pack-formats.json` (depuis le `pack.mcmeta` vanilla extrait du jar, ou `version.json` pour l'ancien schéma `pack_format`). Les fiches rédactionnelles (`concepts/datapacks/resourcepacks.json`) restent curatées à la main et ne sont jamais modifiées automatiquement.
 - Workflow GitHub Actions (`.github/workflows/sync-data.yml`) : `schedule: cron "0 6 * * *"`, runner `ubuntu-latest`, `setup-java` (temurin 21 minimum), exécuter le sync, committer avec `[skip ci]` si rien à faire, pusher. Vercel redéploie automatiquement sur push.
 
 ---

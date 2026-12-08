@@ -1,4 +1,8 @@
 import { POST, GET } from "../app/api/mcp/route.js";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+
+const ROOT = new URL("..", import.meta.url).pathname;
 
 let passed = 0;
 let failed = 0;
@@ -80,6 +84,18 @@ async function main() {
 
   res = await GET();
   check("GET /api/mcp -> 405", res.status === 405);
+
+  console.log("== cohérence knowledge/ ==");
+  const versionsDir = join(ROOT, "data/versions");
+  const bundled = readdirSync(versionsDir).filter((d) => existsSync(join(versionsDir, d, "meta.json")));
+  const packFormats = JSON.parse(readFileSync(join(ROOT, "knowledge/pack-formats.json"), "utf8"));
+  check("pack-formats: chaque ligne correspond à une version bundlée", packFormats.packFormats.every((r) => bundled.includes(r.version)));
+  check("pack-formats: ligne 26.3 min/max 121/97", packFormats.packFormats.some((r) => r.version === "26.3" && r.dataMin === 121 && r.dataMax === 121 && r.resourceMin === 97));
+  const gamerules = JSON.parse(readFileSync(join(ROOT, "knowledge/gamerules.json"), "utf8"));
+  const newestWithGameRule = bundled
+    .map((v) => ({ v, regs: JSON.parse(readFileSync(join(versionsDir, v, "registries.json"), "utf8")) }))
+    .find(({ regs }) => Array.isArray(regs.game_rule));
+  check("gamerules.json couvre le registre game_rule le plus récent", !newestWithGameRule || newestWithGameRule.regs.game_rule.every((n) => gamerules.gamerules.some((g) => g.name === n)));
 
   console.log("== tools ==");
   res = await rpc({ jsonrpc: "2.0", id: 10, method: "tools/call", params: { name: "list_versions", arguments: {} } });

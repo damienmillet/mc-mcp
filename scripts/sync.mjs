@@ -3,10 +3,12 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { compareVersions } from "../src/versionutil.js";
 
 const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..");
 const DATA_DIR = join(ROOT, "data");
 const VERSIONS_DIR = join(DATA_DIR, "versions");
+const KNOWLEDGE_DIR = join(ROOT, "knowledge");
 
 const MANIFEST_URL = "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json";
 const MCMETA_BASE = "https://raw.githubusercontent.com/misode/mcmeta/refs/tags";
@@ -69,6 +71,21 @@ async function fetchMcmetaVersion(versionId) {
   return { version, commands, registries, source: "mcmeta" };
 }
 
+function extractPackFormats(jarPath, tmp) {
+  try {
+    execFileSync("jar", ["xf", jarPath, "data/minecraft/pack.mcmeta", "assets/minecraft/pack.mcmeta"], { cwd: tmp, stdio: "ignore" });
+    const data = JSON.parse(readFileSync(join(tmp, "data/minecraft/pack.mcmeta"), "utf8")).pack || {};
+    const resource = JSON.parse(readFileSync(join(tmp, "assets/minecraft/pack.mcmeta"), "utf8")).pack || {};
+    if (data.min_format != null && data.max_format != null) {
+      return { dataMin: data.min_format, dataMax: data.max_format, resourceMin: resource.min_format, resourceMax: resource.max_format };
+    }
+    if (data.pack_format != null) {
+      return { data: data.pack_format, resource: resource.pack_format };
+    }
+  } catch { /* pack.mcmeta illisible ou absent : ignoré */ }
+  return null;
+}
+
 async function fetchJarVersion(versionId, versionJson) {
   const jarUrl = versionJson?.downloads?.server?.url;
   if (!jarUrl) throw new Error(`Pas de jar serveur pour ${versionId}`);
@@ -96,8 +113,9 @@ async function fetchJarVersion(versionId, versionJson) {
   const read = (p) => JSON.parse(readFileSync(join(outDir, "generated", "reports", p), "utf8"));
   const commands = read("commands.json");
   const registries = read("registries.json");
+  const packFormats = extractPackFormats(jarPath, tmp);
   rmSync(tmp, { recursive: true, force: true });
-  return { version: versionJson, commands, registries, source: "jar" };
+  return { version: versionJson, commands, registries, packFormats, source: "jar" };
 }
 
 function writeVersion(id, data) {
@@ -106,6 +124,9 @@ function writeVersion(id, data) {
   writeFileSync(join(dir, "commands.json"), JSON.stringify(data.commands));
   writeFileSync(join(dir, "registries.json"), JSON.stringify(data.registries));
   writeFileSync(join(dir, "version.json"), JSON.stringify(data.version, null, 2));
+  if (data.packFormats) {
+    writeFileSync(join(dir, "pack.json"), JSON.stringify(data.packFormats, null, 2));
+  }
   const meta = {
     id,
     type: data.version?.type || "release",
@@ -159,6 +180,86 @@ async function updateManifestCache(manifest) {
   writeFileSync(cachePath, JSON.stringify(cache, null, 2));
   log(`manifest-cache.json mis à jour (latest=${cache.latestRelease})`);
   return cache;
+}
+
+function bundledVersionIds() {
+  return existsSync(VERSIONS_DIR)
+    ? readdirSync(VERSIONS_DIR).filter((d) => existsSync(join(VERSIONS_DIR, d, "meta.json")))
+    : [];
+}
+
+function readJsonSafe(path) {
+  try {
+    return JSON.parse(readFileSync(path, "utf8"));
+  } catch {
+    return null;
+  }
+}
+
+function buildPackFormats() {
+  const prev = readJsonSafe(join(KNOWLEDGE_DIR, "pack-formats.json"));
+  const prevByVersion = new Map((prev?.packFormats || []).map((r) => [r.version, r]));
+  const rows = [];
+  for (const id of bundledVersionIds().sort(compareVersions)) {
+    const pack = readJsonSafe(join(VERSIONS_DIR, id, "pack.json"));
+    if (pack) {
+      rows.push({ version: id, ...pack });
+      continue;
+    }
+    const versionJson = readJsonSafe(join(VERSIONS_DIR, id, "version.json"));
+    if (versionJson?.data_pack_version != null && versionJson.data_pack_version_minor == null) {
+      rows.push({ version: id, data: versionJson.data_pack_version, resource: versionJson.resource_pack_version });
+    } else if (prevByVersion.has(id)) {
+      rows.push(prevByVersion.get(id));
+    } else {
+      log(`pack-formats: ${id} sans pack.json ni pack_format classique — ligne ignorée`);
+    }
+  }
+  return {
+    note: "Table auto-générée par scripts/sync.mjs à partir des rapports officiels (pack.mcmeta du jar, ou version.json). pack_format jusqu'à la 1.21.8 inclus ; min_format/max_format depuis la snapshot 25w31a (cycle 1.21.9). Ne pas modifier à la main.",
+    generatedBy: "scripts/sync.mjs",
+    packFormats: rows,
+  };
+}
+
+function buildGamerules() {
+  const ids = bundledVersionIds().sort((a, b) => compareVersions(b, a));
+  let newest = null;
+  for (const id of ids) {
+    const regs = readJsonSafe(join(VERSIONS_DIR, id, "registries.json"));
+    if (Array.isArray(regs?.game_rule)) {
+      newest = { id, names: regs.game_rule };
+      break;
+    }
+  }
+  if (!newest) return null;
+  const prev = readJsonSafe(join(KNOWLEDGE_DIR, "gamerules.json"));
+  const prevByName = new Map((prev?.gamerules || []).map((g) => [g.name, g]));
+  const gamerules = newest.names
+    .map((name) => prevByName.get(name) || { name, oldName: null, category: "misc", default: null, description: "" })
+    .sort((a, b) => a.name.localeCompare(b.name));
+  return {
+    note: `Fallback pour les versions < 1.21.11 (le registre game_rule du rapport registries.json n'existe qu'à partir de la 1.21.11). Noms auto-générés depuis la version ${newest.id} ; oldName = camelCase historique, name = snake_case depuis la 1.21.11. Ne pas modifier à la main.`,
+    generatedBy: "scripts/sync.mjs",
+    gamerules,
+  };
+}
+
+function regenerateKnowledge(checkOnly) {
+  const targets = [
+    ["pack-formats.json", buildPackFormats()],
+    ["gamerules.json", buildGamerules()],
+  ].filter(([, content]) => content);
+  for (const [file, content] of targets) {
+    const path = join(KNOWLEDGE_DIR, file);
+    const current = readJsonSafe(path);
+    if (checkOnly) {
+      log(`knowledge/${file} ${JSON.stringify(current) === JSON.stringify(content) ? "à jour" : "EN DÉRIVE (non réécrit, --check)"}`);
+    } else {
+      writeFileSync(path, JSON.stringify(content, null, 2) + "\n");
+      log(`knowledge/${file} régénéré`);
+    }
+  }
 }
 
 async function main() {
@@ -239,6 +340,7 @@ async function main() {
   if (checkOnly) {
     log(`versions demandées : ${targets.join(", ")}`);
     log(`manquantes (non bundlées) : ${missing.join(", ") || "aucune"}`);
+    regenerateKnowledge(true);
     return;
   }
 
@@ -277,6 +379,7 @@ async function main() {
   }
 
   regenerateIndex();
+  regenerateKnowledge(false);
   log("terminé");
 }
 

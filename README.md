@@ -53,6 +53,7 @@ Les données par version sont bundlées dans `data/versions/<id>/` (source de v�
 node scripts/sync.mjs                  # dernière release du manifest Mojang
 node scripts/sync.mjs 1.21.4 26.3       # versions ciblées
 node scripts/sync.mjs --snapshot        # dernier snapshot
+node scripts/sync.mjs --all-missing     # toutes les versions connues du manifest non encore bundlées
 node scripts/sync.mjs --source=mcmeta   # force le miroir mcmeta (sans Java)
 node scripts/sync.mjs --check           # liste les versions manquantes sans rien écrire
 node scripts/sync.mjs --prune           # supprime les versions non demandées

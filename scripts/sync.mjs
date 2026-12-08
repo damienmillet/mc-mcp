@@ -157,12 +157,15 @@ async function main() {
   const manifest = await fetchManifest();
   await updateManifestCache(manifest);
 
+  const bundled = existsSync(VERSIONS_DIR) ? readdirSync(VERSIONS_DIR) : [];
+
   let targets = versionsArg;
-  if (targets.length === 0) {
+  if (flags.has("--all-missing")) {
+    targets = manifest.versions.map((v) => v.id).filter((t) => !bundled.includes(t));
+  } else if (targets.length === 0) {
     targets = [wantSnapshot ? manifest.latest.snapshot : manifest.latest.release];
   }
 
-  const bundled = existsSync(VERSIONS_DIR) ? readdirSync(VERSIONS_DIR) : [];
   const missing = targets.filter((t) => !bundled.includes(t));
   if (checkOnly) {
     log(`versions demandées : ${targets.join(", ")}`);

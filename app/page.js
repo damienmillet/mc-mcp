@@ -35,8 +35,8 @@ export default function Home() {
       </ul>
       <h2>Authentification</h2>
       <p>
-        Si la variable d'environnement <code>MCP_TOKEN</code> est définie : <code>Authorization: Bearer &lt;token&gt;</code> ou{" "}
-        <code>?token=&lt;token&gt;</code> requis. Sinon l'endpoint est public.
+        Si la variable d&apos;environnement <code>MCP_TOKEN</code> est définie : <code>Authorization: Bearer &lt;token&gt;</code> ou{" "}
+        <code>?token=&lt;token&gt;</code> requis. Sinon l&apos;endpoint est public.
       </p>
     </main>
   );

@@ -1,8 +1,0 @@
-{
-  "item": ["acacia_boat", "apple", "diamond", "diamond_sword", "iron_ingot", "stone", "torch", "wheat"],
-  "block": ["acacia_log", "diamond_block", "grass_block", "stone", "torch", "water"],
-  "entity_type": ["creeper", "player", "skeleton", "warden", "zombie"],
-  "gamerule": ["advance_time", "advance_weather", "fire_spread_radius_around_player", "keep_inventory", "raids"],
-  "effect": ["haste", "instant_damage", "speed", "strength"],
-  "enchantment": ["sharpness", "unbreaking", "fortune", "mending"]
-}

@@ -215,6 +215,11 @@ async function main() {
     targets = [wantSnapshot ? manifest.latest.snapshot : manifest.latest.release];
   }
 
+  if (flags.has("--release")) {
+    const releaseIds = new Set(manifest.versions.filter((v) => v.type === "release").map((v) => v.id));
+    targets = targets.filter((t) => releaseIds.has(t));
+  }
+
   const missing = force ? targets : targets.filter((t) => !bundled.includes(t));
   if (checkOnly) {
     log(`versions demandées : ${targets.join(", ")}`);

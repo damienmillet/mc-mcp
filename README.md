@@ -55,6 +55,7 @@ node scripts/sync.mjs 1.21.4 26.3       # versions ciblées
 node scripts/sync.mjs --snapshot        # dernier snapshot
 node scripts/sync.mjs --all-missing     # toutes les versions connues du manifest non encore bundlées
 node scripts/sync.mjs --range=1.20,1.21.4   # toutes les versions entre deux bornes (incluses, ordre du manifest)
+node scripts/sync.mjs --all-missing --release   # uniquement les releases stables manquantes (sans snapshots/pre-releases)
 node scripts/sync.mjs --force 1.21.4    # re-télécharge une version déjà bundlée (mise à jour forcée)
 node scripts/sync.mjs --remove=1.20.1,26.3  # supprime des versions bundlées
 node scripts/sync.mjs --remove-all          # supprime toutes les versions bundlées

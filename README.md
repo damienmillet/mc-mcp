@@ -7,18 +7,18 @@ Le protocole JSON-RPC est implémenté à la main (`src/mcp.js`) : **aucune dép
 ## Démarrage local
 
 ```sh
-pnpm install
-pnpm dev
+npm install
+npm run dev
 ```
 
 - Endpoint MCP : `http://localhost:3000/api/mcp` (POST uniquement ; GET renvoie 405)
 - Santé : `http://localhost:3000/api/health`
-- Client de test manuel : `pnpm test:client -- http://localhost:3000`
+- Client de test manuel : `npm run test:client -- http://localhost:3000`
 
 ## Tests
 
 ```sh
-pnpm test
+npm test
 ```
 
 `test/run-tests.mjs` exerce le handler MCP directement (sans Next, sans réseau) : protocole (initialize, ping, tools/list, batch, notifications, erreurs JSON-RPC), les 11 tools, et l'authentification.

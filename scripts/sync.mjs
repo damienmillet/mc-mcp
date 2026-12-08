@@ -154,16 +154,42 @@ async function main() {
   const checkOnly = flags.has("--check");
   const prune = flags.has("--prune");
   const wantSnapshot = flags.has("--snapshot");
+  const force = flags.has("--force");
+  const removeAll = flags.has("--remove-all");
+  const removeArg = (args.find((a) => a.startsWith("--remove=")) || "").split("=")[1];
   const manifest = await fetchManifest();
   await updateManifestCache(manifest);
 
+  const bundled = existsSync(VERSIONS_DIR) ? readdirSync(VERSIONS_DIR) : [];
+
+  if (removeAll) {
+    for (const id of bundled) {
+      rmSync(join(VERSIONS_DIR, id), { recursive: true, force: true });
+      log(`version ${id} supprim\u00e9e (--remove-all)`);
+    }
+  }
+
+  if (removeArg) {
+    for (const id of removeArg.split(",").map((s) => s.trim()).filter(Boolean)) {
+      const dir = join(VERSIONS_DIR, id);
+      if (existsSync(dir)) {
+        rmSync(dir, { recursive: true, force: true });
+        log(`version ${id} supprim\u00e9e (--remove)`);
+      } else {
+        log(`version ${id} absente, rien \u00e0 supprimer`);
+      }
+    }
+  }
+
   let targets = versionsArg;
-  if (targets.length === 0) {
+  if (flags.has("--all-missing")) {
+    const bundledNow = existsSync(VERSIONS_DIR) ? readdirSync(VERSIONS_DIR) : [];
+    targets = manifest.versions.map((v) => v.id).filter((t) => !bundledNow.includes(t));
+  } else if (targets.length === 0 && !removeArg && !removeAll) {
     targets = [wantSnapshot ? manifest.latest.snapshot : manifest.latest.release];
   }
 
-  const bundled = existsSync(VERSIONS_DIR) ? readdirSync(VERSIONS_DIR) : [];
-  const missing = targets.filter((t) => !bundled.includes(t));
+  const missing = force ? targets : targets.filter((t) => !bundled.includes(t));
   if (checkOnly) {
     log(`versions demandées : ${targets.join(", ")}`);
     log(`manquantes (non bundlées) : ${missing.join(", ") || "aucune"}`);

@@ -1,0 +1,29 @@
+{
+  "category": "concept",
+  "entries": [
+    {
+      "id": "concept.permission_levels",
+      "title": "Niveaux de permission (0 à 4)",
+      "category": "concept",
+      "since": null,
+      "until": null,
+      "summary": "0 = tous les joueurs, 1 = modérateur (aucune commande vanilla), 2 = opérateur (la plupart des commandes), 3 = gestion des joueurs (/ban, /op...), 4 = propriétaire (/stop, /publish...).",
+      "keywords": ["permission", "op", "niveau", "commande"],
+      "details": "Le niveau requis d'une commande est exposé dans l'arbre des commandes (champ permission). /op donne le niveau 4 par défaut via ops.json.",
+      "related": ["concept.recent_changes"],
+      "refs": ["https://minecraft.wiki/w/Permission_level"]
+    },
+    {
+      "id": "concept.nbt_snbt",
+      "title": "Syntaxe NBT / SNBT",
+      "category": "concept",
+      "since": null,
+      "until": null,
+      "summary": "SNBT est la représentation textuelle du NBT : types suffixés (b, s, L, f, d), tableaux [I; ...], composes {clé: valeur} et chemins de données.",
+      "keywords": ["nbt", "snbt", "data", "compound", "list"],
+      "details": "Exemples : `{Inventory: [{id: \"minecraft:stone\", count: 64b}]}`, `[I; 1, 2, 3]` (tableau d'entiers), chemins comme `Inventory[0].id`.",
+      "related": ["concept.data_storage", "concept.item_components"],
+      "refs": ["https://minecraft.wiki/w/NBT_format"]
+    }
+  ]
+}

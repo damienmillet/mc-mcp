@@ -1,0 +1,17 @@
+{
+  "category": "resourcepack",
+  "entries": [
+    {
+      "id": "resourcepack",
+      "title": "Resource packs : structure et activation",
+      "category": "resourcepack",
+      "since": "1.6",
+      "until": null,
+      "summary": "Un resource pack contient assets/<namespace>/ (textures, modèles, sons, langues...) et pack.mcmeta. Chargement client dans Options > Resource Packs, ou forcé par le serveur.",
+      "keywords": ["resourcepack", "assets", "textures", "pack.mcmeta"],
+      "details": "Le dossier `assets/<namespace>/` contient models/, textures/, sounds/, lang/, etc. La priorité se règle par glisser-déposer dans la liste des packs.",
+      "related": ["pack_mcmeta", "resourcepack.model"],
+      "refs": ["https://minecraft.wiki/w/Resource_Pack"]
+    }
+  ]
+}

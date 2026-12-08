@@ -1,0 +1,16 @@
+{
+  "id": "1.21.10",
+  "name": "1.21.10",
+  "release_target": null,
+  "type": "release",
+  "stable": true,
+  "data_version": 4556,
+  "protocol_version": 773,
+  "data_pack_version": 88,
+  "data_pack_version_minor": 0,
+  "resource_pack_version": 69,
+  "resource_pack_version_minor": 0,
+  "build_time": "2025-10-07T09:14:11+00:00",
+  "release_time": "2025-10-07T09:17:23+00:00",
+  "sha1": "0cf451e9ba423ab60744ba8f74c8418b2c84fed0"
+}

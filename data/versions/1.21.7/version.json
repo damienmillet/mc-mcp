@@ -1,0 +1,14 @@
+{
+  "id": "1.21.7",
+  "name": "1.21.7",
+  "release_target": null,
+  "type": "release",
+  "stable": true,
+  "data_version": 4438,
+  "protocol_version": 772,
+  "data_pack_version": 81,
+  "resource_pack_version": 64,
+  "build_time": "2025-06-30T09:29:28+00:00",
+  "release_time": "2025-06-30T09:32:16+00:00",
+  "sha1": "5d22e5893fd9c565b9a3039f1fc842aef2c4aefc"
+}

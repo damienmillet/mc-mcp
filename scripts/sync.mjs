@@ -155,11 +155,19 @@ async function main() {
   const prune = flags.has("--prune");
   const wantSnapshot = flags.has("--snapshot");
   const force = flags.has("--force");
+  const removeAll = flags.has("--remove-all");
   const removeArg = (args.find((a) => a.startsWith("--remove=")) || "").split("=")[1];
   const manifest = await fetchManifest();
   await updateManifestCache(manifest);
 
   const bundled = existsSync(VERSIONS_DIR) ? readdirSync(VERSIONS_DIR) : [];
+
+  if (removeAll) {
+    for (const id of bundled) {
+      rmSync(join(VERSIONS_DIR, id), { recursive: true, force: true });
+      log(`version ${id} supprim\u00e9e (--remove-all)`);
+    }
+  }
 
   if (removeArg) {
     for (const id of removeArg.split(",").map((s) => s.trim()).filter(Boolean)) {
@@ -177,7 +185,7 @@ async function main() {
   if (flags.has("--all-missing")) {
     const bundledNow = existsSync(VERSIONS_DIR) ? readdirSync(VERSIONS_DIR) : [];
     targets = manifest.versions.map((v) => v.id).filter((t) => !bundledNow.includes(t));
-  } else if (targets.length === 0 && !removeArg) {
+  } else if (targets.length === 0 && !removeArg && !removeAll) {
     targets = [wantSnapshot ? manifest.latest.snapshot : manifest.latest.release];
   }
 

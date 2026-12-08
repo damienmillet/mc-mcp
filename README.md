@@ -56,6 +56,7 @@ node scripts/sync.mjs --snapshot        # dernier snapshot
 node scripts/sync.mjs --all-missing     # toutes les versions connues du manifest non encore bundlées
 node scripts/sync.mjs --force 1.21.4    # re-télécharge une version déjà bundlée (mise à jour forcée)
 node scripts/sync.mjs --remove=1.20.1,26.3  # supprime des versions bundlées
+node scripts/sync.mjs --remove-all          # supprime toutes les versions bundlées
 node scripts/sync.mjs --source=mcmeta   # force le miroir mcmeta (sans Java)
 node scripts/sync.mjs --check           # liste les versions manquantes sans rien écrire
 node scripts/sync.mjs --prune           # supprime les versions non demandées

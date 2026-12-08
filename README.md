@@ -1,33 +1,76 @@
-# mc-mcp
+# mc-mcp — Minecraft Vanilla Knowledge (serveur MCP)
 
-Bootstrap Next.js (App Router) avec un serveur MCP stateless, inspiré du template [`vercel-labs/mcp-for-next.js`](https://github.com/vercel-labs/mcp-for-next.js). Il utilise [`mcp-handler` 2](https://www.npmjs.com/package/mcp-handler) et le MCP TypeScript SDK v2.
+Serveur MCP HTTP **stateless** (Streamable HTTP, JSON-RPC 2.0) hébergé sur Vercel (Next.js App Router) qui expose à un LLM les connaissances officielles et versionnées de **Minecraft Java Edition** : arbre des commandes, registres du jeu, gamerules, et base de connaissances curatée sur la personnalisation vanilla (datapacks, resource packs, composants, NBT...).
 
-## Usage
+Le protocole JSON-RPC est implémenté à la main (`src/mcp.js`) : **aucune dépendance MCP côté runtime** (uniquement `next`, `react`, `react-dom`). Voir le brief complet dans [docs/cahier-des-charges.md](docs/cahier-des-charges.md).
 
-Update `app/mcp/route.ts` with your tools, prompts, and resources following the [MCP TypeScript SDK v2 documentation](https://ts.sdk.modelcontextprotocol.io/v2/).
-
-Start the application and connect an MCP client to:
-
-```
-http://localhost:3000/mcp
-```
-
-## Protocol support
-
-- The current 2026-07-28 MCP protocol is served natively.
-- Stateless clients using 2025-era Streamable HTTP are supported by the compatibility layer.
-- The deprecated HTTP+SSE transport is not supported. Redis is not required.
-
-## Notes for running on Vercel
-
-- Requires Node.js 20 or later
-- Make sure you have [Fluid compute](https://vercel.com/docs/functions/fluid-compute) enabled for efficient execution
-- [Deploy the Next.js MCP template](https://vercel.com/templates/next.js/model-context-protocol-mcp-with-next-js)
-
-## Sample Client
-
-`scripts/test-client.mjs` connects over Streamable HTTP, lists the available tools, and calls `echo`.
+## Démarrage local
 
 ```sh
-pnpm test:client -- https://mcp-for-next-js.vercel.app
+pnpm install
+pnpm dev
 ```
+
+- Endpoint MCP : `http://localhost:3000/api/mcp` (POST uniquement ; GET renvoie 405)
+- Santé : `http://localhost:3000/api/health`
+- Client de test manuel : `pnpm test:client -- http://localhost:3000`
+
+## Tests
+
+```sh
+pnpm test
+```
+
+`test/run-tests.mjs` exerce le handler MCP directement (sans Next, sans réseau) : protocole (initialize, ping, tools/list, batch, notifications, erreurs JSON-RPC), les 11 tools, et l'authentification.
+
+## Configuration d'un client MCP
+
+- **URL** : `https://<domaine>/api/mcp`
+- **Transport** : Streamable HTTP, stateless (un POST = une requête JSON-RPC)
+- **Auth** : si la variable d'environnement `MCP_TOKEN` est définie sur Vercel, envoyer `Authorization: Bearer <token>` (ou `?token=<token>`) ; sinon l'endpoint est public. Ne jamais commiter le token.
+
+## Les 11 outils
+
+| Tool | Rôle |
+|---|---|
+| `list_versions` | Versions bundlées + dernière release connue |
+| `get_version_info` | Métadonnées officielles + gabarit `pack.mcmeta` |
+| `list_commands` | Commandes d'une version (permission, filtre) |
+| `get_command_details` | Sous-arbre + lignes d'usage d'une commande |
+| `get_gamerules` | Gamerules (snake_case ≥ 1.21.11, camelCase avant) |
+| `get_registry` | Registres du jeu (items, blocs, entités...) |
+| `diff_versions` | Ajouts/suppressions entre deux versions |
+| `search_knowledge` | Recherche dans la base de connaissances curatée |
+| `get_knowledge` | Entrée complète d'une notion |
+| `list_knowledge` | Sommaire par catégorie |
+| `data_status` | Couverture des données et fraîcheur du sync |
+
+## Mise à jour des données (sync)
+
+Les données par version sont bundlées dans `data/versions/<id>/` (source de vérité) et importées statiquement via `data/index.js` (fichier **auto-généré**, régénéré par le script — ne pas l'éditer à la main).
+
+```sh
+node scripts/sync.mjs                  # dernière release du manifest Mojang
+node scripts/sync.mjs 1.21.4 26.3       # versions ciblées
+node scripts/sync.mjs --snapshot        # dernier snapshot
+node scripts/sync.mjs --source=mcmeta   # force le miroir mcmeta (sans Java)
+node scripts/sync.mjs --check           # liste les versions manquantes sans rien écrire
+node scripts/sync.mjs --prune           # supprime les versions non demandées
+```
+
+Deux sources 100 % officielles : le **data generator du jar serveur Mojang** (préféré si `java` est disponible) ou le miroir versionné **[misode/mcmeta](https://github.com/misode/mcmeta)** (rapports générés par Mojang, tag `<version>-summary`). La CI (`.github/workflows/sync-data.yml`, cron quotidien) sync automatiquement et push sur `main` ; Vercel redéploie alors tout seul. Le script ne modifie jamais `knowledge/`.
+
+## Déploiement sur Vercel
+
+1. Importer le dépôt sur Vercel (framework Next.js détecté automatiquement).
+2. Définir la variable d'environnement `MCP_TOKEN` (recommandé en production).
+3. Activer **Fluid compute** pour une exécution efficace.
+4. Le déploiement se fait automatiquement à chaque push sur `main`.
+
+## Ajouter une notion à la base de connaissances
+
+Éditer `knowledge/datapacks.json`, `knowledge/resourcepacks.json` ou `knowledge/concepts.json` (schéma : `id`, `title`, `category`, `since`, `until`, `summary`, `keywords`, `details` en markdown, `related`, `refs`). Contenu en français, termes techniques en anglais. Ces fichiers sont curatés à la main (ou par la CI) : jamais modifiés automatiquement par le sync.
+
+## Hors périmètre
+
+Bedrock Edition, mods/chargeurs (Forge, Fabric, NeoForge), API serveurs tierces (Spigot/Paper), et « bot IA » embarqué. Les wikis ne servent que de références documentaires pour la KB curatée, jamais de source de vérité pour les données de version.

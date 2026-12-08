@@ -1,0 +1,97 @@
+{
+  "gamemode": {
+    "type": "literal",
+    "executable": true,
+    "permission": 2,
+    "children": {
+      "survival": { "type": "literal", "executable": true, "permission": 2 },
+      "creative": { "type": "literal", "executable": true, "permission": 2 },
+      "adventure": { "type": "literal", "executable": true, "permission": 2 },
+      "spectator": { "type": "literal", "executable": true, "permission": 2 }
+    }
+  },
+  "give": {
+    "type": "literal",
+    "executable": true,
+    "permission": 2,
+    "children": {
+      "targets": {
+        "type": "argument",
+        "parser": "minecraft:entity",
+        "executable": false,
+        "children": {
+          "item": {
+            "type": "argument",
+            "parser": "minecraft:item",
+            "executable": true,
+            "permission": 2
+          }
+        }
+      }
+    }
+  },
+  "execute": {
+    "type": "literal",
+    "executable": true,
+    "permission": 2,
+    "children": {
+      "if": {
+        "type": "literal",
+        "children": {
+          "function": {
+            "type": "argument",
+            "parser": "minecraft:function",
+            "executable": true,
+            "permission": 2
+          }
+        }
+      },
+      "run": {
+        "type": "literal",
+        "executable": true,
+        "permission": 2,
+        "children": {
+          "command": {
+            "type": "argument",
+            "parser": "minecraft:command",
+            "executable": true,
+            "permission": 2
+          }
+        }
+      }
+    }
+  },
+  "time": {
+    "type": "literal",
+    "executable": true,
+    "permission": 2,
+    "children": {
+      "set": {
+        "type": "literal",
+        "children": {
+          "day": { "type": "literal", "executable": true, "permission": 2 },
+          "night": { "type": "literal", "executable": true, "permission": 2 }
+        }
+      },
+      "query": { "type": "literal", "executable": true, "permission": 2 }
+    }
+  },
+  "gamerule": {
+    "type": "literal",
+    "executable": true,
+    "permission": 2,
+    "children": {
+      "name": {
+        "type": "argument",
+        "parser": "minecraft:gamerule",
+        "executable": false
+      }
+    }
+  },
+  "kill": { "type": "literal", "executable": true, "permission": 2 },
+  "tp": { "type": "literal", "executable": true, "permission": 2 },
+  "swing": { "type": "literal", "executable": true, "permission": 2 },
+  "posteffect": { "type": "literal", "executable": true, "permission": 2 },
+  "compute": { "type": "literal", "executable": true, "permission": 2 },
+  "unpublish": { "type": "literal", "executable": true, "permission": 4 }
+}

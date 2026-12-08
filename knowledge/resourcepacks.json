@@ -1,0 +1,139 @@
+{
+  "category": "resourcepack",
+  "entries": [
+    {
+      "id": "resourcepack",
+      "title": "Resource packs : structure et activation",
+      "category": "resourcepack",
+      "since": "1.6",
+      "until": null,
+      "summary": "Un resource pack contient assets/<namespace>/ (textures, modèles, sons, langues...) et pack.mcmeta. Chargement client (Options > Resource Packs), forçable par le serveur.",
+      "keywords": ["resourcepack", "assets", "textures", "pack.mcmeta", "client"],
+      "details": "Le dossier `assets/<namespace>/` contient models/, textures/, sounds/, lang/, font/, shaders/, etc. La priorité se règle en glissant les packs dans la liste. Un resource pack serveur peut être imposé (server.properties resource-pack).",
+      "example": "assets/minecraft/textures/item/diamond_sword.png",
+      "related": ["pack_mcmeta", "resourcepack.model"],
+      "refs": ["https://minecraft.wiki/w/Resource_Pack"]
+    },
+    {
+      "id": "resourcepack.model",
+      "title": "Modèles de blocs et d'objets",
+      "category": "resourcepack",
+      "since": "1.13",
+      "until": null,
+      "summary": "assets/<ns>/models/block|item/ : éléments (from/to, faces, textures), display (positions d'affichage), gui_light, et overrides (prédicats d'item vanilla).",
+      "keywords": ["model", "block model", "item model", "elements", "faces", "display", "overrides"],
+      "details": "Un modèle référence des textures (#layer0...) et définit des éléments 3D (from/to + faces avec rotation/uv). Le bloc display (thirdperson, gui, fixed...) règle le rendu selon le contexte. Les overrides d'un modèle d'item vanilla changent de modèle selon des prédicats (custom_model_data, damage, enchant...).",
+      "example": "{\"parent\": \"minecraft:item/generated\", \"textures\": {\"layer0\": \"minecraft:item/diamond_sword\"}}",
+      "related": ["resourcepack.item_model_definition", "resourcepack.texture_animation"],
+      "refs": ["https://minecraft.wiki/w/Model"]
+    },
+    {
+      "id": "resourcepack.item_model_definition",
+      "title": "Définitions de modèle d'objet (items/)",
+      "category": "resourcepack",
+      "since": "1.21.4",
+      "until": null,
+      "summary": "Depuis 1.21.4, assets/<ns>/items/<objet>.json remplace les overrides : type range_dispatch (ex. custom_model_data), conditions (has_component, item_model...), et composant item_model.",
+      "keywords": ["item model definition", "range_dispatch", "select", "condition", "item_model", "1.21.4"],
+      "details": "Le fichier items/diamond_sword.json définit quel modèle utiliser selon des conditions : range_dispatch sur custom_model_data, select sur des composants, condition has_component... Le composant item_model permet de changer l'icône affichée d'un objet.",
+      "related": ["resourcepack.model", "concept.item_components"],
+      "refs": ["https://minecraft.wiki/w/Items.json_(Java_Edition)"]
+    },
+    {
+      "id": "resourcepack.equipment_assets",
+      "title": "Assets d'équipement (equipment/)",
+      "category": "resourcepack",
+      "since": "1.21.2",
+      "until": null,
+      "summary": "Depuis 1.21.2, assets/<ns>/equipment/<id>.json définit les couches de texture d'armure portées (humanoid, humanoid_leggings) selon le matériau.",
+      "keywords": ["equipment", "armor", "humanoid", "leggings", "couche", "1.21.2"],
+      "details": "Chaque asset d'équipement déclare les couches pour humanoid et humanoid_leggings avec une texture par matériau d'armure (diamond, iron, netherite...). Remplace les anciennes textures d'armure en layer_1/layer_2.",
+      "related": ["resourcepack.model"],
+      "refs": ["https://minecraft.wiki/w/Equipment_asset"]
+    },
+    {
+      "id": "resourcepack.atlas",
+      "title": "Atlas de sprites (atlases/)",
+      "category": "resourcepack",
+      "since": "1.19.3",
+      "until": null,
+      "summary": "assets/<ns>/atlases/<atlas>.json définit un atlas de sprites à partir de sources (directory, single, paletted_permutations, 9-slice...).",
+      "keywords": ["atlas", "sprite source", "9-slice", "gui", "blocks", "paletted_permutations"],
+      "details": "Les atlas regroupent les sprites (textures GUI, particules...) utilisés par le jeu. Les sprite sources : single (une texture), directory (un dossier), paletted_permutations (recolorations), 9-slice (découpage 9 zones pour les GUI extensibles depuis 1.20.2).",
+      "related": ["resourcepack.gui"],
+      "refs": ["https://minecraft.wiki/w/Atlas_(Java_Edition)"]
+    },
+    {
+      "id": "resourcepack.sounds",
+      "title": "Sons (sounds.json)",
+      "category": "resourcepack",
+      "since": "1.13",
+      "until": null,
+      "summary": "assets/<ns>/sounds.json mappe des événements sonores (minecraft:entity.zombie.ambient) vers des fichiers .ogg, avec volume, pitch, sous-titres et streaming.",
+      "keywords": ["sounds.json", "son", "event", "subtitle", "stream", "volume", "pitch"],
+      "details": "Chaque entrée : {\"sounds\": [\"namespace:chemin\" ou {\"name\": ..., \"stream\": true}], \"subtitle\": \"subtitles.entity.zombie.ambient\", \"volume\": 1.0}. Le streaming convient aux musiques longues.",
+      "related": ["resourcepack.lang"],
+      "refs": ["https://minecraft.wiki/w/Sounds.json"]
+    },
+    {
+      "id": "resourcepack.lang",
+      "title": "Fichiers de langue (lang/)",
+      "category": "resourcepack",
+      "since": "1.13",
+      "until": null,
+      "summary": "assets/<ns>/lang/<langue>.json (ex. fr_fr.json) : clés de traduction affichées en jeu. Utilisées aussi par les composants de chat \"translate\".",
+      "keywords": ["lang", "fr_fr", "traduction", "translate", "clés"],
+      "details": "Fichier JSON plat clé -> traduction. Les packs de langue se superposent par priorité. Les composants de chat {\"translate\": \"ma.cle\"} affichent la traduction côté client.",
+      "related": ["concept.chat_components", "resourcepack.sounds"],
+      "refs": ["https://minecraft.wiki/w/Language"]
+    },
+    {
+      "id": "resourcepack.font",
+      "title": "Polices (font/)",
+      "category": "resourcepack",
+      "since": "1.16.2",
+      "until": null,
+      "summary": "assets/<ns>/font/<police>.json : fournisseurs de glyphes — bitmap (texture), ttf (police système/embarquée), space (espacements), reference (alias), unihex (fichiers .hex, depuis 1.21.5).",
+      "keywords": ["font", "police", "bitmap", "ttf", "unihex", "space", "glyphes"],
+      "details": "Un fichier font déclare des providers : bitmap (grille de caractères dans une texture), ttf (fichier de police), space (largeurs fixes), reference (référence un autre provider), unihex (format unifié Unicode, 1.21.5+).",
+      "related": ["resourcepack.lang"],
+      "refs": ["https://minecraft.wiki/w/Font"]
+    },
+    {
+      "id": "resourcepack.texture_animation",
+      "title": "Animations de texture (.mcmeta)",
+      "category": "resourcepack",
+      "since": "1.8",
+      "until": null,
+      "summary": "Un fichier <texture>.png.mcmeta à côté de la texture définit l'animation : frametime, interpolate (lissage), frames explicites.",
+      "keywords": ["mcmeta", "animation", "frametime", "interpolate", "frames"],
+      "details": "{\"animation\": {\"frametime\": 2, \"interpolate\": true}} : chaque frame de la texture (bandes verticales) est affichée frametime ticks, avec interpolation optionnelle.",
+      "related": ["resourcepack.model"],
+      "refs": ["https://minecraft.wiki/w/Texture_animation"]
+    },
+    {
+      "id": "resourcepack.shaders",
+      "title": "Shaders (post-effects et core shaders)",
+      "category": "resourcepack",
+      "since": "1.17",
+      "until": null,
+      "summary": "assets/<ns>/shaders/ : post-effect chains (transitions plein écran), core shaders (vertex/fragment GLSL), includes et programmes. Utilisés par les options graphiques vanilla.",
+      "keywords": ["shader", "post-effect", "core shader", "GLSL", "program", "1.17"],
+      "details": "post/xxx.json décrit une chaîne de passes (aui, valeurs uniform). core/xxx.json déclare un programme avec vertex/fragment. Les shaders vanilla (creeper, spider, transitions...) servent d'exemples.",
+      "related": ["resourcepack.atlas"],
+      "refs": ["https://minecraft.wiki/w/Shaders_(Java_Edition)"]
+    },
+    {
+      "id": "resourcepack.gui",
+      "title": "Sprites GUI et découpe 9-slice",
+      "category": "resourcepack",
+      "since": "1.20.2",
+      "until": null,
+      "summary": "Textures de GUI (boutons, cadres) dans textures/gui/sprites/, extensibles via les sprite sources 9-slice (bords fixes, centre étirable).",
+      "keywords": ["gui", "sprite", "9-slice", "bouton", "widgets"],
+      "details": "Depuis 1.20.2, une sprite source 9-slice déclare les zones de bord (border) d'un sprite GUI pour un redimensionnement propre. Les widgets vanilla (boutons, barres de vie...) utilisent ces sprites.",
+      "related": ["resourcepack.atlas"],
+      "refs": ["https://minecraft.wiki/w/GUI_sprites"]
+    }
+  ]
+}

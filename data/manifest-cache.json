@@ -1,0 +1,6 @@
+{
+  "fetchedAt": "2026-12-08T08:00:00+00:00",
+  "latestRelease": "26.3",
+  "latestSnapshot": "26.4-snapshot",
+  "knownReleases": ["26.3", "26.2", "26.1", "1.21.11", "1.21.8", "1.21.4", "1.20.1"]
+}

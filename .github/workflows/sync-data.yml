@@ -1,0 +1,42 @@
+name: sync-data
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Synchroniser les données de version
+        run: node scripts/sync.mjs --latest
+
+      - name: Commit et push si des données ont changé
+        run: |
+          git config user.name "damienmillet"
+          git config user.email "contact@damien-millet.dev"
+          if ! git diff --quiet -- data/; then
+            git add data/
+            git commit -m "chore(data): sync automatique des versions Minecraft [skip ci]"
+            git push
+          else
+            echo "Aucune donnée nouvelle, rien à committer."
+          fi

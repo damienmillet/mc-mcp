@@ -1,0 +1,61 @@
+{
+  "minecraft:gamemode": {
+    "type": "literal",
+    "executable": true,
+    "permission": 2,
+    "children": {
+      "survival": { "type": "literal", "executable": true, "permission": 2 },
+      "creative": { "type": "literal", "executable": true, "permission": 2 }
+    }
+  },
+  "minecraft:give": {
+    "type": "literal",
+    "executable": true,
+    "permission": 2,
+    "children": {
+      "targets": {
+        "type": "argument",
+        "parser": "entity",
+        "children": {
+          "item": { "type": "argument", "parser": "item", "executable": true, "permission": 2 }
+        }
+      }
+    }
+  },
+  "minecraft:execute": {
+    "type": "literal",
+    "executable": true,
+    "permission": 2,
+    "children": {
+      "run": {
+        "type": "literal",
+        "executable": true,
+        "permission": 2,
+        "children": {
+          "command": { "type": "argument", "parser": "command", "executable": true, "permission": 2 }
+        }
+      }
+    }
+  },
+  "minecraft:time": {
+    "type": "literal",
+    "executable": true,
+    "permission": 2,
+    "children": {
+      "set": {
+        "type": "literal",
+        "children": {
+          "day": { "type": "literal", "executable": true, "permission": 2 }
+        }
+      }
+    }
+  },
+  "minecraft:gamerule": {
+    "type": "literal",
+    "executable": true,
+    "permission": 2
+  },
+  "minecraft:kill": { "type": "literal", "executable": true, "permission": 2 },
+  "minecraft:tp": { "type": "literal", "executable": true, "permission": 2 },
+  "minecraft:weather": { "type": "literal", "executable": true, "permission": 2 }
+}

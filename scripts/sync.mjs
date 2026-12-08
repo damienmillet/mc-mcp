@@ -168,11 +168,12 @@ async function main() {
   const force = flags.has("--force");
   const removeAll = flags.has("--remove-all");
   const removeArg = (args.find((a) => a.startsWith("--remove=")) || "").split("=")[1];
+  const rangeArg = (args.find((a) => a.startsWith("--range=")) || "").split("=")[1];
   const manifest = await fetchManifest();
-  await updateManifestCache(manifest);
 
   const bundled = existsSync(VERSIONS_DIR) ? readdirSync(VERSIONS_DIR) : [];
 
+  if (!checkOnly) {
   if (removeAll) {
     for (const id of bundled) {
       rmSync(join(VERSIONS_DIR, id), { recursive: true, force: true });
@@ -191,11 +192,25 @@ async function main() {
       }
     }
   }
+  }
 
   let targets = versionsArg;
   if (flags.has("--all-missing")) {
     const bundledNow = existsSync(VERSIONS_DIR) ? readdirSync(VERSIONS_DIR) : [];
     targets = manifest.versions.map((v) => v.id).filter((t) => !bundledNow.includes(t));
+  } else if (targets.length === 0 && rangeArg) {
+    const [from, to] = rangeArg.split(",").map((s) => s.trim());
+    const ids = manifest.versions.map((v) => v.id);
+    const i = ids.indexOf(from);
+    const j = ids.indexOf(to);
+    if (i === -1 || j === -1) {
+      const unknown = [from, to].filter((x) => !ids.includes(x));
+      log(`--range: borne(s) inconnue(s) du manifest : ${unknown.join(", ")}`);
+      targets = [];
+    } else {
+      const [lo, hi] = [Math.min(i, j), Math.max(i, j)];
+      targets = ids.slice(lo, hi + 1);
+    }
   } else if (targets.length === 0 && !removeArg && !removeAll) {
     targets = [wantSnapshot ? manifest.latest.snapshot : manifest.latest.release];
   }
@@ -206,6 +221,8 @@ async function main() {
     log(`manquantes (non bundlées) : ${missing.join(", ") || "aucune"}`);
     return;
   }
+
+  await updateManifestCache(manifest);
 
   const source = sourceFlag || (javaAvailable() ? "jar" : "mcmeta");
   log(`source = ${source}`);

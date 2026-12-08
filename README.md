@@ -58,7 +58,7 @@ node scripts/sync.mjs --check           # liste les versions manquantes sans rie
 node scripts/sync.mjs --prune           # supprime les versions non demandées
 ```
 
-Deux sources 100 % officielles : le **data generator du jar serveur Mojang** (préféré si `java` est disponible) ou le miroir versionné **[misode/mcmeta](https://github.com/misode/mcmeta)** (rapports générés par Mojang, tag `<version>-summary`). La CI (`.github/workflows/sync-data.yml`, cron quotidien) sync automatiquement et push sur `main` ; Vercel redéploie alors tout seul. Le script ne modifie jamais `knowledge/`.
+Deux sources 100 % officielles : le **data generator du jar serveur Mojang** (préféré si `java` est disponible) ou le miroir versionné **[misode/mcmeta](https://github.com/misode/mcmeta)** (rapports générés par Mojang, tag `<version>-summary`). La CI (`.github/workflows/sync-data.yml`, cron quotidien) sync automatiquement et ouvre une pull request depuis la branche `chore/sync-data-auto` (le push direct sur `main` est bloqué par le ruleset `protect-main`) ; Vercel redéploie après le merge sur `main`. Le script ne modifie jamais `knowledge/`.
 
 ## Déploiement sur Vercel
 

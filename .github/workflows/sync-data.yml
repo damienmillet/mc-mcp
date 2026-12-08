@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   sync:
@@ -29,14 +30,25 @@ jobs:
       - name: Synchroniser les données de version
         run: node scripts/sync.mjs --latest
 
-      - name: Commit et push si des données ont changé
+      - name: Commit sur une branche et ouverture d'une PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "damienmillet"
           git config user.email "contact@damien-millet.dev"
-          if ! git diff --quiet -- data/; then
-            git add data/
-            git commit -m "chore(data): sync automatique des versions Minecraft [skip ci]"
-            git push
-          else
+          if git diff --quiet -- data/; then
             echo "Aucune donnée nouvelle, rien à committer."
+            exit 0
+          fi
+          BRANCH="chore/sync-data-auto"
+          git checkout -B "$BRANCH"
+          git add data/
+          git commit -m "chore(data): sync automatique des versions Minecraft"
+          git push --force-with-lease origin "$BRANCH"
+          if [ "$(gh pr list --head "$BRANCH" --json number --jq 'length')" = "0" ]; then
+            gh pr create \
+              --title "chore(data): sync automatique des versions Minecraft" \
+              --body "Synchronisation automatique des données de versions Minecraft (manifest Mojang + rapports jar/mcmeta)."
+          else
+            echo "Une PR existe déjà pour $BRANCH : elle est mise à jour par ce push."
           fi

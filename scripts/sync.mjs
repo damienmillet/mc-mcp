@@ -169,9 +169,24 @@ async function main() {
   const removeAll = flags.has("--remove-all");
   const removeArg = (args.find((a) => a.startsWith("--remove=")) || "").split("=")[1];
   const rangeArg = (args.find((a) => a.startsWith("--range=")) || "").split("=")[1];
+  const searchArg = (args.find((a) => a.startsWith("--search=")) || "").split("=").slice(1).join("=");
   const manifest = await fetchManifest();
 
   const bundled = existsSync(VERSIONS_DIR) ? readdirSync(VERSIONS_DIR) : [];
+
+  if (searchArg) {
+    const needle = searchArg.toLowerCase();
+    const matches = manifest.versions.filter((v) => v.id.toLowerCase().includes(needle));
+    if (matches.length === 0) {
+      log(`aucune version du manifest ne correspond à "${searchArg}"`);
+    } else {
+      for (const v of matches) {
+        log(`${v.id} (${v.type}) — ${bundled.includes(v.id) ? "bundlée" : "non bundlée"}`);
+      }
+      log(`${matches.length} version(s) trouvée(s) pour "${searchArg}"`);
+    }
+    return;
+  }
 
   if (!checkOnly) {
   if (removeAll) {

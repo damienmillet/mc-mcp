@@ -1,5 +1,5 @@
 {
-  "note": "Fallback pour les versions < 1.21.11 (le registre game_rule du rapport registries.json n'existe qu'à partir de la 1.21.11). Noms auto-générés depuis la version 26.3 ; oldName = camelCase historique, name = snake_case depuis la 1.21.11. Ne pas modifier à la main.",
+  "note": "Fallback pour les versions < 1.21.11 (le registre game_rule du rapport registries.json n'existe qu'à partir de la 1.21.11). Noms auto-générés depuis la version 26.4 ; oldName = camelCase historique, name = snake_case depuis la 1.21.11. Ne pas modifier à la main.",
   "generatedBy": "scripts/sync.mjs",
   "gamerules": [
     {
